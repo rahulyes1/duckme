@@ -21,6 +21,7 @@ export function MonthMap({ cards, settings }: { cards: Card[]; settings: Setting
   const days = useMemo(() => monthMap(cards, settings, today()), [cards, settings, iso]); // eslint-disable-line react-hooks/exhaustive-deps
   const spent = useMemo(() => monthSpend(cards, today()).total, [cards, iso]); // eslint-disable-line react-hooks/exhaustive-deps
   const [picked, setPicked] = useState<string>();
+  const [full, setFull] = useState(false);
   const day = days.find(d => d.iso === picked) ?? days.find(d => d.today)!;
   const shown = useCountUp(spent, 600);
   const budget = settings.monthBudget;
@@ -39,13 +40,14 @@ export function MonthMap({ cards, settings }: { cards: Card[]; settings: Setting
       </a>
       <div className="map-grid" role="group" aria-label="Tap a day to see it">
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((w, i) => <span key={i} className="map-wd" aria-hidden="true">{w}</span>)}
-        {days.map(d => (
+        {(full ? days : days.slice(Math.floor(days.findIndex(d => d.today) / 7) * 7).slice(0, 7)).map(d => (
           <button key={d.iso} type="button" aria-label={label(d)} aria-pressed={d.iso === day.iso} onClick={() => setPicked(d.iso)}
             className={`map-day heat-${d.heat}${d.future ? ' is-future' : ''}${d.today ? ' is-today' : ''}${d.bills.length ? ' has-bill' : ''}${d.salary ? ' has-salary' : ''}`}>
             <span className="num">{d.date === 1 ? `1 ${fmtMonth(new Date(`${d.iso}T00:00`)).slice(0, 3)}` : d.date}</span>
           </button>
         ))}
       </div>
+      <button type="button" className="map-toggle" aria-expanded={full} onClick={() => { setFull(f => !f); setPicked(undefined); }}>{full ? 'Show this week' : 'Show more weeks'}</button>
       <p className="map-key" aria-hidden="true"><span><i className="k-spend" />brighter = more spent</span><span><i className="k-bill" />bill</span>{!!settings.salaryAmount && <span><i className="k-salary" />salary</span>}</p>
       <div className="map-slip" aria-live="polite">
         <div className="map-slip-head">

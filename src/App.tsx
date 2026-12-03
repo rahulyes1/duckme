@@ -35,10 +35,10 @@ const NoteEditor = lazy(() => import('./features/notes/NoteEditor'));
 const EntryEditor = lazy(() => import('./features/money/EntryEditor'));
 
 const NAV: { r: Route; label: string; Icon: typeof Home }[] = [
-  { r: 'home', label: 'Home', Icon: Home },
-  { r: 'notes', label: 'Notes', Icon: StickyNote },
+  { r: 'home', label: 'Today', Icon: Home },
   { r: 'money', label: 'Money', Icon: Wallet },
-  { r: 'plan', label: 'Priorities', Icon: CalendarRange },
+  { r: 'notes', label: 'Notes', Icon: StickyNote },
+  { r: 'plan', label: 'Plan', Icon: CalendarRange },
   { r: 'more', label: 'More', Icon: Settings2 },
 ];
 
@@ -135,7 +135,7 @@ export default function App() {
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem('hisaab.theme', t); } catch { /* storage blocked */ }
     document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', t === 'light' ? '#F3F5F1' : t === 'oldpage' ? '#221C15' : '#1C1D21');
+      ?.setAttribute('content', t === 'light' ? '#F3F5F1' : t === 'oldpage' ? '#221C15' : '#0E1116');
   }, [settings?.theme]);
 
   const api: AppApi = useMemo(() => ({
@@ -241,7 +241,7 @@ export default function App() {
           <div className="brand">Hisaab<span>.</span></div>
           <button type="button" className="nav-search" onClick={openQuickSearch}><Search size={18} aria-hidden="true" /><span>Search</span><kbd>Ctrl K</kbd></button>
           {NAV.map(({ r, label, Icon }) => (
-            <a key={r} href={`#${r}`} aria-current={route === r ? 'page' : undefined}
+            <a key={r} data-r={r} href={`#${r}`} aria-current={route === r ? 'page' : undefined}
               onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); jump(r); }}>
               <span className="ico">
                 <Icon size={22} strokeWidth={2} aria-hidden="true" />

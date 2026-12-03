@@ -13,10 +13,10 @@
   --scrim: rgba(10, 15, 12, .42); --gold: #E4A70F;
   --rule: rgba(20, 30, 25, .06); --margin-line: rgba(179, 38, 30, .16); --ink-line: rgba(11, 115, 86, .5); --grain: .05;
   /* Ink: pen-written numbers and titles. Chalk: sketchy headings. Body stays plain for easy reading. */
-  --f-display: "Kalam", "Segoe Print", "Comic Sans MS", cursive;
-  --f-chalk: "Cabin Sketch", "Kalam", cursive;
-  --f-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-serif: "Kalam", "Segoe Print", cursive;
+  --f-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-chalk: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-serif: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   /* Passbook paper (same cream in every theme; it is a page lying on the desk) */
   --paper: #F3E9D4; --paper-ink: #2B2218; --paper-muted: #6B5A44; --paper-accent: #8A6A3A;
   --paper-rule: rgba(43, 34, 24, .09); --paper-margin: rgba(180, 60, 45, .45); --ul: #B4432D;
@@ -27,23 +27,23 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="oldpage"]) {
-  --bg: #1C1D21; --surface: #25272C; --surface-2: #2F3238; --ink: #ECEAE6; --muted: #A9A7A2; --line: #3A3D44;
-  --accent: #3CC79A; --accent-ink: #062419; --accent-soft: #17382D;
+  --bg: #0E1116; --surface: #171B22; --surface-2: #222832; --ink: #F2F4F8; --muted: #9AA4B5; --line: #2C3340;
+  --accent: #9DB0FF; --accent-ink: #0B1030; --accent-soft: #1F2747;
   --warn: #F2A060; --danger: #F2827A; --ok: #5BD49A;
-  --strip: #141518; --strip-ink: #ECEAE6; --strip-muted: #9A9893;
-  --c-white: #2A2C31; --c-haldi: #4A3530; --c-mint: #1E3F37; --c-rose: #47293A; --c-sky: #213750; --c-lilac: #38305A; --c-sand: #3E3830;
-  --g-white: #34353A; --g-haldi: #55303F; --g-mint: #22395A; --g-rose: #3C3060; --g-sky: #1F453C; --g-lilac: #522C48; --g-sand: #523830;
+  --strip: #0A0C10; --strip-ink: #ECEAE6; --strip-muted: #9A9893;
+  --c-white: #1B2029; --c-haldi: #4A3530; --c-mint: #1E3F37; --c-rose: #47293A; --c-sky: #213750; --c-lilac: #38305A; --c-sand: #3E3830;
+  --g-white: #1B2029; --g-haldi: #55303F; --g-mint: #22395A; --g-rose: #3C3060; --g-sky: #1F453C; --g-lilac: #522C48; --g-sand: #523830;
   --card-line: rgba(255, 255, 255, .08); --shadow-1: none; --scrim: rgba(0, 0, 0, .6);
   --rule: rgba(255, 255, 255, .035); --margin-line: rgba(242, 130, 122, .16); --ink-line: rgba(60, 199, 154, .55); --grain: .07;
   color-scheme: dark;
 } }
 :root[data-theme="dark"] {
-  --bg: #1C1D21; --surface: #25272C; --surface-2: #2F3238; --ink: #ECEAE6; --muted: #A9A7A2; --line: #3A3D44;
-  --accent: #3CC79A; --accent-ink: #062419; --accent-soft: #17382D;
+  --bg: #0E1116; --surface: #171B22; --surface-2: #222832; --ink: #F2F4F8; --muted: #9AA4B5; --line: #2C3340;
+  --accent: #9DB0FF; --accent-ink: #0B1030; --accent-soft: #1F2747;
   --warn: #F2A060; --danger: #F2827A; --ok: #5BD49A;
-  --strip: #141518; --strip-ink: #ECEAE6; --strip-muted: #9A9893;
-  --c-white: #2A2C31; --c-haldi: #4A3530; --c-mint: #1E3F37; --c-rose: #47293A; --c-sky: #213750; --c-lilac: #38305A; --c-sand: #3E3830;
-  --g-white: #34353A; --g-haldi: #55303F; --g-mint: #22395A; --g-rose: #3C3060; --g-sky: #1F453C; --g-lilac: #522C48; --g-sand: #523830;
+  --strip: #0A0C10; --strip-ink: #ECEAE6; --strip-muted: #9A9893;
+  --c-white: #1B2029; --c-haldi: #4A3530; --c-mint: #1E3F37; --c-rose: #47293A; --c-sky: #213750; --c-lilac: #38305A; --c-sand: #3E3830;
+  --g-white: #1B2029; --g-haldi: #55303F; --g-mint: #22395A; --g-rose: #3C3060; --g-sky: #1F453C; --g-lilac: #522C48; --g-sand: #523830;
   --card-line: rgba(255, 255, 255, .08); --shadow-1: none; --scrim: rgba(0, 0, 0, .6);
   --rule: rgba(255, 255, 255, .035); --margin-line: rgba(242, 130, 122, .16); --ink-line: rgba(60, 199, 154, .55); --grain: .07;
   color-scheme: dark;

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { BellRing } from 'lucide-react';
+import { BellRing, CalendarPlus } from 'lucide-react';
+import { downloadBillsCalendar } from '../../lib/ics';
 import { useApp } from '../../app-context';
-import { saveSettings } from '../../lib/db';
+import { db, saveSettings } from '../../lib/db';
 import { askPermission, checkReminders, notifyState, sendTest, type NotifyState } from '../../lib/notify';
 import { DEFAULT_REMINDERS } from '../../lib/reminders';
 import { InfoTip } from '../../ui/InfoTip';
@@ -37,6 +38,11 @@ export default function RemindersSection({ settings }: { settings: Settings }) {
   return (
     <section className="set-sec" aria-labelledby="set-rem">
       <h2 id="set-rem" className="set-sec-title"><BellRing size={18} aria-hidden="true" />Reminders</h2>
+
+      <div className="set-cal">
+        <p className="set-text">For reminders that work even when Hisaab is closed, add your open bills to your phone calendar. Export again after adding new bills.</p>
+        <button type="button" className="btn" onClick={async () => { const n = downloadBillsCalendar(await db.cards.toArray()); toast(n ? `Calendar file with ${n} ${n === 1 ? 'bill' : 'bills'} saved. Open it to add.` : 'No open bills with a due date.'); }}><CalendarPlus size={18} aria-hidden="true" />Add bills to calendar</button>
+      </div>
 
       {perm === 'unsupported' ? (
         <p className="set-text">

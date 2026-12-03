@@ -7,11 +7,15 @@ import { MyOrder } from './MyOrder';
 import { Timeline } from './Timeline';
 import { Board } from './Board';
 import { WeekMonth } from './WeekMonth';
+import { TodayPriorities } from '../home/TodayPriorities';
+import { todayPriorities } from '../home/priorities';
+import { today } from '../../lib/format';
+import '../home/home.css';
 import './plan.css';
 
 type View = 'box' | 'wm' | 'order' | 'time';
 const VIEWS: { id: View; label: string }[] = [
-  { id: 'wm', label: 'Priorities' },
+  { id: 'wm', label: 'List' },
   { id: 'box', label: 'Urgent grid' },
   { id: 'order', label: 'My order' },
   { id: 'time', label: 'Timeline' },
@@ -29,6 +33,7 @@ export default function PlanScreen() {
   const reduce = useReducedMotion();
   const [view, setViewState] = useState<View>(loadView);
   useNavReset('plan', () => setViewState(loadView()));
+  const due = todayPriorities(cards ?? [], today(), 99);
   const setView = (v: View) => {
     setViewState(v);
     try { localStorage.setItem(VIEW_KEY, v); } catch { /* storage blocked */ }
@@ -38,7 +43,7 @@ export default function PlanScreen() {
     <div className="screen plan">
       <header className="topbar">
         <div className="topbar-row plan-head">
-          <h1 className="screen-title">Priorities</h1>
+          <h1 className="screen-title">Plan</h1>
           <button type="button" className="icon-btn plan-search" aria-label="Search everything" onClick={openQuickSearch}><Search size={20} aria-hidden="true" /></button>
         </div>
         <div className="plan-seg plan-views" role="group" aria-label="Plan view">
@@ -57,7 +62,10 @@ export default function PlanScreen() {
             exit={{ opacity: 0, transition: { duration: reduce ? 0.01 : 0.12 } }}
           >
             {view === 'box' && <Board cards={cards} />}
-            {view === 'wm' && <WeekMonth cards={cards} />}
+            {view === 'wm' && <>
+              {due.items.length > 0 && <TodayPriorities items={due.items} more={0} />}
+              <WeekMonth cards={cards} />
+            </>}
             {view === 'order' && <MyOrder cards={cards} settings={settings} />}
             {view === 'time' && <Timeline cards={cards} settings={settings} />}
           </motion.div>

@@ -21,13 +21,7 @@ import { openQuickSearch } from '../../ui/QuickSearch';
 type AddType = Extract<CardType, 'expense' | 'bill' | 'invest'>;
 const TABS = ['overview', 'expenses', 'bills', 'invest', 'goals'] as const;
 type Tab = typeof TABS[number];
-/** Three tabs on top; Plan holds Bills, Invest and Goals. The saved tab names stay the old ones. */
-const PLAN_TABS = ['bills', 'invest', 'goals'] as const;
-const PLAN_LABEL = { bills: 'Bills', invest: 'Invest', goals: 'Goals' } as const;
-const GROUPS = ['stats', 'general', 'plan'] as const;
-type Group = typeof GROUPS[number];
-const GROUP_LABEL: Record<Group, string> = { stats: 'Stats', general: 'General', plan: 'Plan' };
-const groupOf = (t: Tab): Group => (t === 'overview' ? 'stats' : t === 'expenses' ? 'general' : 'plan');
+const TAB_LABEL: Record<Tab, string> = { overview: 'Overview', expenses: 'Spends', bills: 'Bills', invest: 'Invest', goals: 'Goals' };
 const TAB_KEY = 'hisaab.money.tab';
 
 /* ---------------- add menu ---------------- */
@@ -107,8 +101,6 @@ export default function MoneyScreen() {
   // Money tab tapped again: back to Overview, this month, filters cleared (the panel remounts).
   useNavReset('money', () => { setTabState('overview'); setMonth(monthStart(today())); setSlip(false); setGen(g => g + 1); });
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const lastPlan = useRef<typeof PLAN_TABS[number]>('bills');
-
   const setTab = (t: Tab) => { setTabState(t); writePref(TAB_KEY, t); };
   const [slip, setSlip] = useState(false);
   const add = (t: AddType, el?: HTMLElement | null) => { if (t === 'invest') { setSlip(true); return; } void createAndOpen(DEFAULTS[t](), el); };
@@ -120,21 +112,17 @@ export default function MoneyScreen() {
     window.scrollTo({ top: 0 });
   }, [tab]);
 
-  const group = groupOf(tab);
-  if (group === 'plan') lastPlan.current = tab as typeof PLAN_TABS[number];
-  const openGroup = (g: Group) => setTab(g === 'stats' ? 'overview' : g === 'general' ? 'expenses' : lastPlan.current);
-
   const onTabKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    const i = GROUPS.indexOf(group);
+    const i = TABS.indexOf(tab);
     let n = -1;
-    if (e.key === 'ArrowRight') n = (i + 1) % GROUPS.length;
-    else if (e.key === 'ArrowLeft') n = (i + GROUPS.length - 1) % GROUPS.length;
+    if (e.key === 'ArrowRight') n = (i + 1) % TABS.length;
+    else if (e.key === 'ArrowLeft') n = (i + TABS.length - 1) % TABS.length;
     else if (e.key === 'Home') n = 0;
-    else if (e.key === 'End') n = GROUPS.length - 1;
+    else if (e.key === 'End') n = TABS.length - 1;
     if (n < 0) return;
     e.preventDefault();
-    openGroup(GROUPS[n]);
-    tabRefs.current[GROUPS[n]]?.focus();
+    setTab(TABS[n]);
+    tabRefs.current[TABS[n]]?.focus();
   };
 
   if (!cards) return <div className="screen" />;
@@ -154,24 +142,19 @@ export default function MoneyScreen() {
           </button>
         </div>
         <div className="money-tabs" role="tablist" aria-label="Money sections" onKeyDown={onTabKey}>
-          {GROUPS.map(g => (
-            <button key={g} ref={el => { tabRefs.current[g] = el; }} type="button" role="tab" id={`money-tab-${g}`}
-              aria-selected={group === g} aria-controls="money-panel" tabIndex={group === g ? 0 : -1}
-              className="money-tab" onClick={() => openGroup(g)}>
-              {group === g && <motion.span layoutId="money-tab-pill" className="money-tab-pill" aria-hidden="true"
+          {TABS.map(t => (
+            <button key={t} ref={el => { tabRefs.current[t] = el; }} type="button" role="tab" id={`money-tab-${t}`}
+              aria-selected={tab === t} aria-controls="money-panel" tabIndex={tab === t ? 0 : -1}
+              className="money-tab" onClick={() => setTab(t)}>
+              {tab === t && <motion.span layoutId="money-tab-pill" className="money-tab-pill" aria-hidden="true"
                 transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 40 }} />}
-              <span className="money-tab-text">{GROUP_LABEL[g]}</span>
+              <span className="money-tab-text">{TAB_LABEL[t]}</span>
             </button>
           ))}
         </div>
-        {group === 'plan' && (
-          <div className="donut-ranges plan-sub" role="group" aria-label="Plan sections">
-            {PLAN_TABS.map(t => <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>{PLAN_LABEL[t]}</button>)}
-          </div>
-        )}
       </header>
 
-      <div role="tabpanel" id="money-panel" aria-labelledby={`money-tab-${group}`} className="money-panel">
+      <div role="tabpanel" id="money-panel" aria-labelledby={`money-tab-${tab}`} className="money-panel">
         <div key={`${tab}:${gen}`} className="money-panel-anim">
         {tab === 'overview' && <OverviewTab cards={live} settings={settings} onSpend={() => openAdd('expense')} />}
         {tab === 'expenses' && <ExpensesTab cards={live} settings={settings} month={month} setMonth={setMonth} onAdd={openAdd} />}
